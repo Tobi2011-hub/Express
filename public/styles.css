@@ -1,0 +1,263 @@
+/* ---------- Variables ---------- */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --dark: #111827;
+  --text: #374151;
+  --muted: #6b7280;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 10px 28px rgba(79, 70, 229, 0.2);
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(90deg, var(--dark), #1f2937);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  color: var(--dark);
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+main > p {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* ---------- Services cards ---------- */
+.services {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.services li {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border-top: 4px solid var(--primary);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.services li:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.services h3 {
+  margin: 0 0 0.4rem;
+  color: var(--dark);
+}
+
+.services p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Contact form ---------- */
+form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding: 1.75rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+label {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  color: var(--dark);
+  background: #f9fafb;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+button:active,
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Optional: hero section (home page) ---------- */
+.hero {
+  padding: 3rem 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.hero h1::after {
+  margin-left: auto;
+  margin-right: auto;
+  background: #fff;
+}
+
+.hero p {
+  max-width: 540px;
+  margin: 1rem auto 1.5rem;
+  font-size: 1.15rem;
+  color: #e0e7ff;
+}
+
+.hero .btn {
+  background: #fff;
+  color: var(--primary);
+}
+
+.hero .btn:hover {
+  background: #eef2ff;
+}
+
+/* ---------- Optional: footer ---------- */
+footer {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9ca3af;
+  background: var(--dark);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+  }
+
+  main {
+    margin: 1.5rem auto;
+  }
+
+  form {
+    padding: 1.25rem;
+  }
+
+  .hero {
+    padding: 2rem 1.25rem;
+  }
+}
